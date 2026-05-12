@@ -1,0 +1,1309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASAD Bénin — Pharmacopée Traditionnelle</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --vert: #2d6a4f;
+        --vert-clair: #52b788;
+        --vert-pale: #d8f3dc;
+        --vert-fonce: #1b4332;
+        --or: #b5873a;
+        --or-clair: #f4d35e;
+        --creme: #faf7f0;
+        --texte: #1a1a1a;
+        --gris: #6b6b6b;
+        --blanc: #ffffff;
+        --rayon: 14px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--creme);
+        color: var(--texte);
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      /* ── NAVIGATION ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: rgba(250, 247, 240, 0.96);
+        border-bottom: 1px solid rgba(45, 106, 79, 0.12);
+        height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 2rem;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+      }
+      .logo-icone {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--vert);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+      }
+      .logo-nom strong {
+        display: block;
+        font-family: "Playfair Display", serif;
+        font-size: 17px;
+        color: var(--vert-fonce);
+      }
+      .logo-nom span {
+        font-size: 10px;
+        color: var(--or);
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+
+      nav ul {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        list-style: none;
+      }
+      nav ul a {
+        text-decoration: none;
+        color: var(--gris);
+        font-size: 14px;
+        font-weight: 500;
+      }
+      nav ul a:hover {
+        color: var(--vert);
+      }
+
+      .nav-rdv {
+        background: var(--vert);
+        color: var(--blanc);
+        padding: 9px 20px;
+        border-radius: 50px;
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+      }
+      .nav-rdv:hover {
+        background: var(--vert-fonce);
+      }
+
+      .burger {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        flex-direction: column;
+        gap: 5px;
+        padding: 4px;
+      }
+      .burger span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: var(--vert-fonce);
+        border-radius: 2px;
+      }
+
+      .menu-mobile {
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        position: fixed;
+        top: 68px;
+        left: 0;
+        right: 0;
+        z-index: 99;
+        background: var(--creme);
+        border-bottom: 1px solid rgba(45, 106, 79, 0.1);
+        padding: 1rem 2rem 1.5rem;
+      }
+      .menu-mobile.ouvert {
+        display: flex;
+      }
+      .menu-mobile a {
+        padding: 10px 0;
+        color: var(--gris);
+        text-decoration: none;
+        font-size: 15px;
+        border-bottom: 1px solid rgba(45, 106, 79, 0.08);
+      }
+
+      /* ── HERO ── */
+      .hero {
+        min-height: 100vh;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 110px 2rem 80px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--vert-pale);
+        color: var(--vert-fonce);
+        padding: 6px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 1.5rem;
+      }
+      .hero-badge::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--vert-clair);
+        display: block;
+      }
+      .hero h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.4rem, 5vw, 3.6rem);
+        line-height: 1.15;
+        color: var(--vert-fonce);
+        margin-bottom: 1.25rem;
+      }
+      .hero h1 em {
+        color: var(--or);
+        font-style: italic;
+      }
+      .hero > div > p {
+        font-size: 1rem;
+        color: var(--gris);
+        margin-bottom: 2rem;
+        max-width: 460px;
+      }
+      .hero-btns {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .btn-plein {
+        background: var(--vert);
+        color: var(--blanc);
+        padding: 13px 28px;
+        border-radius: 50px;
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn-plein:hover {
+        background: var(--vert-fonce);
+      }
+      .btn-bord {
+        border: 1.5px solid var(--vert);
+        color: var(--vert);
+        background: transparent;
+        padding: 13px 28px;
+        border-radius: 50px;
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn-bord:hover {
+        background: var(--vert-pale);
+      }
+
+      .hero-visuel {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      .hero-cercle {
+        width: 400px;
+        height: 400px;
+        border-radius: 50%;
+        background: rgba(82, 183, 136, 0.08);
+        border: 1px solid rgba(45, 106, 79, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: flotter 6s ease-in-out infinite;
+      }
+      .hero-cercle-inner {
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--vert-pale), #a8e6cf);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 110px;
+      }
+      @keyframes flotter {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+
+      .stat-bulle {
+        position: absolute;
+        background: var(--blanc);
+        border: 1px solid rgba(45, 106, 79, 0.1);
+        border-radius: var(--rayon);
+        padding: 10px 14px;
+        min-width: 130px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      }
+      .stat-bulle strong {
+        display: block;
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--vert-fonce);
+      }
+      .stat-bulle span {
+        font-size: 11px;
+        color: var(--gris);
+      }
+      .stat-bulle:nth-child(2) {
+        top: 14%;
+        right: -8%;
+      }
+      .stat-bulle:nth-child(3) {
+        bottom: 18%;
+        left: -4%;
+      }
+      .stat-bulle:nth-child(4) {
+        top: 50%;
+        right: -14%;
+      }
+
+      /* ── BANDE STATS ── */
+      .bande-stats {
+        background: var(--vert-fonce);
+        padding: 2.5rem 2rem;
+      }
+      .bande-stats-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+        text-align: center;
+      }
+      .bande-stats strong {
+        display: block;
+        font-size: 2rem;
+        font-family: "Playfair Display", serif;
+        color: var(--or-clair);
+      }
+      .bande-stats span {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.6);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      /* ── SECTIONS ── */
+      section {
+        padding: 5rem 2rem;
+      }
+      .contenu {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .etiquette {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--or);
+        margin-bottom: 0.75rem;
+      }
+      .titre-section {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.8rem, 4vw, 2.6rem);
+        color: var(--vert-fonce);
+        margin-bottom: 0.75rem;
+        line-height: 1.2;
+      }
+      .sous-titre {
+        font-size: 1rem;
+        color: var(--gris);
+        max-width: 540px;
+      }
+
+      /* ── PRODUITS ── */
+      #produits {
+        background: var(--blanc);
+      }
+      .produits-entete {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 2.5rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .grille-produits {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 1.25rem;
+      }
+      .carte-produit {
+        background: var(--creme);
+        border: 1px solid rgba(45, 106, 79, 0.1);
+        border-radius: var(--rayon);
+        overflow: hidden;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s,
+          border-color 0.25s;
+      }
+      .carte-produit:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(45, 106, 79, 0.1);
+        border-color: var(--vert-clair);
+      }
+      .carte-img-wrapper {
+        position: relative;
+      }
+      .carte-produit img {
+        width: 100%;
+        height: 185px;
+        object-fit: cover;
+        display: block;
+      }
+      .badge-produit {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: var(--vert);
+        color: var(--blanc);
+        padding: 3px 10px;
+        border-radius: 50px;
+        font-size: 11px;
+        font-weight: 500;
+      }
+      .carte-corps {
+        padding: 1.1rem;
+      }
+      .carte-corps h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.05rem;
+        color: var(--vert-fonce);
+        margin-bottom: 0.35rem;
+      }
+      .carte-corps p {
+        font-size: 13px;
+        color: var(--gris);
+        margin-bottom: 0.9rem;
+        line-height: 1.5;
+      }
+      .carte-pied {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .prix {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--vert);
+      }
+      .prix small {
+        font-size: 11px;
+        color: var(--gris);
+        font-weight: 400;
+      }
+      .btn-commander {
+        background: var(--vert-pale);
+        color: var(--vert-fonce);
+        padding: 7px 14px;
+        border-radius: 50px;
+        font-size: 12px;
+        font-weight: 500;
+        border: none;
+        cursor: pointer;
+        font-family: "DM Sans", sans-serif;
+      }
+      .btn-commander:hover {
+        background: var(--vert-clair);
+        color: var(--blanc);
+      }
+
+      /* ── SERVICES ── */
+      #services {
+        background: var(--creme);
+      }
+      .services-grille {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+        margin-top: 2.5rem;
+      }
+      .liste-services {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+      .item-service {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+        background: var(--blanc);
+        border-radius: var(--rayon);
+        padding: 1.25rem;
+        border: 1px solid rgba(45, 106, 79, 0.08);
+      }
+      .item-service:hover {
+        border-color: var(--vert-clair);
+      }
+      .service-ico {
+        width: 46px;
+        height: 46px;
+        border-radius: 10px;
+        background: var(--vert-pale);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
+      }
+      .item-service h3 {
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: var(--vert-fonce);
+        margin-bottom: 0.25rem;
+      }
+      .item-service p {
+        font-size: 13px;
+        color: var(--gris);
+        line-height: 1.5;
+      }
+      .bloc-vert {
+        background: var(--vert-fonce);
+        border-radius: 20px;
+        padding: 2.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+      .bloc-vert h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.7rem;
+        color: var(--blanc);
+        line-height: 1.3;
+      }
+      .bloc-vert p {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .mini-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+        margin-top: 0.5rem;
+      }
+      .mini-stat {
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 10px;
+        padding: 0.9rem;
+      }
+      .mini-stat strong {
+        display: block;
+        font-size: 1.6rem;
+        color: var(--or-clair);
+        font-family: "Playfair Display", serif;
+      }
+      .mini-stat span {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.55);
+      }
+      .btn-rdv {
+        display: block;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: var(--blanc);
+        padding: 12px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .btn-rdv:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      /* ── CONTACT ── */
+      #contact {
+        background: var(--blanc);
+      }
+      .contact-grille {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3.5rem;
+        margin-top: 2.5rem;
+        align-items: start;
+      }
+      .contact-infos {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+      .contact-item {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+      }
+      .contact-ico {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        background: var(--vert-pale);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+      .contact-item strong {
+        display: block;
+        font-size: 14px;
+        color: var(--vert-fonce);
+        margin-bottom: 2px;
+      }
+      .contact-item span {
+        font-size: 13px;
+        color: var(--gris);
+      }
+      .livraison-bloc {
+        background: var(--vert-pale);
+        border-radius: var(--rayon);
+        padding: 1.25rem;
+      }
+      .livraison-bloc p:first-child {
+        font-size: 14px;
+        color: var(--vert-fonce);
+        font-weight: 500;
+        margin-bottom: 0.4rem;
+      }
+      .livraison-bloc p:last-child {
+        font-size: 13px;
+        color: var(--gris);
+      }
+      .formulaire {
+        background: var(--creme);
+        border-radius: var(--rayon);
+        padding: 2rem;
+        border: 1px solid rgba(45, 106, 79, 0.1);
+      }
+      .formulaire h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.3rem;
+        color: var(--vert-fonce);
+        margin-bottom: 1.25rem;
+      }
+      .champ {
+        margin-bottom: 1rem;
+      }
+      .champ label {
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--vert-fonce);
+        margin-bottom: 5px;
+      }
+      .champ input,
+      .champ textarea,
+      .champ select {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid rgba(45, 106, 79, 0.2);
+        border-radius: 8px;
+        background: var(--blanc);
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        color: var(--texte);
+        outline: none;
+      }
+      .champ input:focus,
+      .champ textarea:focus,
+      .champ select:focus {
+        border-color: var(--vert-clair);
+      }
+      .champ textarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+      .deux-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .btn-envoyer {
+        width: 100%;
+        background: var(--vert);
+        color: var(--blanc);
+        padding: 13px;
+        border-radius: 50px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        border: none;
+        cursor: pointer;
+      }
+      .btn-envoyer:hover {
+        background: var(--vert-fonce);
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: var(--vert-fonce);
+        color: rgba(255, 255, 255, 0.7);
+        padding: 3.5rem 2rem 1.5rem;
+      }
+      .footer-grille {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 2.5rem;
+        margin-bottom: 2.5rem;
+      }
+      .footer-marque .fl {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 0.75rem;
+      }
+      .footer-marque .fl span {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+      }
+      .footer-marque .fl strong {
+        font-family: "Playfair Display", serif;
+        color: var(--blanc);
+        font-size: 16px;
+      }
+      .footer-marque p {
+        font-size: 13px;
+        max-width: 220px;
+        line-height: 1.6;
+      }
+      .footer-col h4 {
+        color: var(--blanc);
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 0.9rem;
+      }
+      .footer-col ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .footer-col ul a {
+        text-decoration: none;
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 13px;
+      }
+      .footer-col ul a:hover {
+        color: var(--or-clair);
+      }
+      .footer-bas {
+        max-width: 1200px;
+        margin: 0 auto;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        font-size: 12px;
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+          padding-top: 95px;
+        }
+        .hero-visuel {
+          display: none;
+        }
+        nav ul,
+        .nav-rdv {
+          display: none;
+        }
+        .burger {
+          display: flex;
+        }
+        .bande-stats-inner {
+          grid-template-columns: 1fr 1fr;
+        }
+        .services-grille,
+        .contact-grille {
+          grid-template-columns: 1fr;
+        }
+        .footer-grille {
+          grid-template-columns: 1fr 1fr;
+        }
+        .produits-entete {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+      @media (max-width: 580px) {
+        .footer-grille {
+          grid-template-columns: 1fr;
+        }
+        .deux-col {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVIGATION -->
+    <nav>
+      <a href="#" class="logo">
+        <div class="logo-icone">🌿</div>
+        <div class="logo-nom">
+          <strong>ASAD Bénin</strong>
+          <span>Pharmacopée</span>
+        </div>
+      </a>
+      <ul>
+        <li><a href="#produits">Produits</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="nav-rdv">Rendez-vous</a>
+      <button
+        class="burger"
+        onclick="
+          document.getElementById('nav-mobile').classList.toggle('ouvert')
+        "
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="menu-mobile" id="nav-mobile">
+      <a
+        href="#produits"
+        onclick="this.parentElement.classList.remove('ouvert')"
+        >Produits</a
+      >
+      <a
+        href="#services"
+        onclick="this.parentElement.classList.remove('ouvert')"
+        >Services</a
+      >
+      <a href="#contact" onclick="this.parentElement.classList.remove('ouvert')"
+        >Contact</a
+      >
+    </div>
+
+    <!-- HERO -->
+    <section style="padding: 0">
+      <div class="hero">
+        <div>
+          <div class="hero-badge">ONG ASAD — Bénin depuis 1998</div>
+          <h1>Le pouvoir des plantes, <em>au service de votre santé</em></h1>
+          <p>
+            Des remèdes traditionnels africains soigneusement préparés,
+            combinant savoirs ancestraux et phytothérapie éprouvée. Soins
+            naturels, produits biologiques, expertise certifiée.
+          </p>
+          <div class="hero-btns">
+            <a href="#produits" class="btn-plein">Découvrir nos produits</a>
+            <a href="#services" class="btn-bord">Nos soins de plantes</a>
+          </div>
+        </div>
+        <div class="hero-visuel">
+          <div class="hero-cercle">
+            <div class="hero-cercle-inner">🌿</div>
+            <div class="stat-bulle">
+              <strong>+150</strong><span>Plantes médicinales</span>
+            </div>
+            <div class="stat-bulle">
+              <strong>25 ans</strong><span>D'expertise</span>
+            </div>
+            <div class="stat-bulle">
+              <strong>+5000</strong><span>Patients soignés</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANDE STATS -->
+    <div class="bande-stats">
+      <div class="bande-stats-inner">
+        <div><strong>150+</strong><span>Plantes médicinales</span></div>
+        <div><strong>5000+</strong><span>Patients accompagnés</span></div>
+        <div><strong>25 ans</strong><span>D'expérience</span></div>
+        <div><strong>12</strong><span>Régions desservies</span></div>
+      </div>
+    </div>
+
+    <!-- PRODUITS -->
+    <section id="produits">
+      <div class="contenu">
+        <div class="produits-entete">
+          <div>
+            <span class="etiquette">Notre pharmacopée</span>
+            <h2 class="titre-section">Produits traditionnels</h2>
+            <p class="sous-titre">
+              Préparés selon les techniques ancestrales du Bénin avec des
+              plantes récoltées localement.
+            </p>
+          </div>
+          <a href="#contact" class="btn-bord">Commander en gros</a>
+        </div>
+        <div class="grille-produits">
+          <div class="carte-produit">
+            <div class="carte-img-wrapper">
+              <img
+                src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400&h=220&fit=crop&auto=format"
+                alt="Tisane Détox Noni"
+              />
+              <span class="badge-produit">Populaire</span>
+            </div>
+            <div class="carte-corps">
+              <h3>Tisane Détox Noni</h3>
+              <p>
+                Morinda citrifolia et Vernonia amygdalina. Purifie le sang et
+                renforce l'immunité.
+              </p>
+              <div class="carte-pied">
+                <div class="prix">1 500 FCFA <small>/ sachet</small></div>
+                <button
+                  class="btn-commander"
+                  onclick="commander('Tisane Détox Noni')"
+                >
+                  Commander
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="carte-produit">
+            <div class="carte-img-wrapper">
+              <img
+                src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=400&h=220&fit=crop&auto=format"
+                alt="Huile de Neem"
+              />
+            </div>
+            <div class="carte-corps">
+              <h3>Huile de Neem Pur</h3>
+              <p>
+                Azadirachta indica, première pression à froid. Anti-parasitaire
+                et soins dermatologiques.
+              </p>
+              <div class="carte-pied">
+                <div class="prix">2 500 FCFA <small>/ 100 ml</small></div>
+                <button
+                  class="btn-commander"
+                  onclick="commander('Huile de Neem Pur')"
+                >
+                  Commander
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="carte-produit">
+            <div class="carte-img-wrapper">
+              <img
+                src="https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?w=400&h=220&fit=crop&auto=format"
+                alt="Poudre Antidiabétique"
+              />
+              <span class="badge-produit">Nouveau</span>
+            </div>
+            <div class="carte-corps">
+              <h3>Poudre Antidiabétique</h3>
+              <p>
+                Feuilles de goyavier, karité et moringa. Régulation naturelle de
+                la glycémie.
+              </p>
+              <div class="carte-pied">
+                <div class="prix">3 500 FCFA <small>/ boîte</small></div>
+                <button
+                  class="btn-commander"
+                  onclick="commander('Poudre Antidiabétique')"
+                >
+                  Commander
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="carte-produit">
+            <div class="carte-img-wrapper">
+              <img
+                src="https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?w=400&h=220&fit=crop&auto=format"
+                alt="Sirop Antipaludéen"
+              />
+            </div>
+            <div class="carte-corps">
+              <h3>Sirop Antipaludéen</h3>
+              <p>
+                Artemisia annua et écorce de Cinchona. Préparation
+                traditionnelle contre le paludisme.
+              </p>
+              <div class="carte-pied">
+                <div class="prix">4 000 FCFA <small>/ flacon</small></div>
+                <button
+                  class="btn-commander"
+                  onclick="commander('Sirop Antipaludéen')"
+                >
+                  Commander
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="carte-produit">
+            <div class="carte-img-wrapper">
+              <img
+                src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=400&h=220&fit=crop&auto=format"
+                alt="Baume Articulaire"
+              />
+            </div>
+            <div class="carte-corps">
+              <h3>Baume Douleurs Articulaires</h3>
+              <p>
+                Karité, gingembre et eucalyptus. Soulage les rhumatismes et
+                douleurs musculaires.
+              </p>
+              <div class="carte-pied">
+                <div class="prix">2 000 FCFA <small>/ pot 50 g</small></div>
+                <button
+                  class="btn-commander"
+                  onclick="commander('Baume Articulaire')"
+                >
+                  Commander
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="carte-produit">
+            <div class="carte-img-wrapper">
+              <img
+                src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=400&h=220&fit=crop&auto=format"
+                alt="Gélules Moringa Bio"
+              />
+            </div>
+            <div class="carte-corps">
+              <h3>Gélules Moringa Bio</h3>
+              <p>
+                Moringa oleifera séché et encapsulé. Multivitaminé, énergie et
+                renforcement immunitaire.
+              </p>
+              <div class="carte-pied">
+                <div class="prix">3 000 FCFA <small>/ 60 gél.</small></div>
+                <button
+                  class="btn-commander"
+                  onclick="commander('Gélules Moringa Bio')"
+                >
+                  Commander
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="contenu">
+        <span class="etiquette">Ce que nous offrons</span>
+        <h2 class="titre-section">Soins & services de plantes</h2>
+        <p class="sous-titre">
+          Notre équipe de praticiens vous accompagne avec des soins
+          personnalisés.
+        </p>
+        <div class="services-grille">
+          <div>
+            <div class="liste-services">
+              <div class="item-service">
+                <div class="service-ico">🩺</div>
+                <div>
+                  <h3>Consultation phytothérapeutique</h3>
+                  <p>
+                    Diagnostic traditionnel et prescription de plantes
+                    médicinales adaptées à votre état de santé.
+                  </p>
+                </div>
+              </div>
+              <div class="item-service">
+                <div class="service-ico">💆</div>
+                <div>
+                  <h3>Soins par bains de vapeur</h3>
+                  <p>
+                    Bains aux plantes médicinales pour détoxification,
+                    relaxation et traitement cutané.
+                  </p>
+                </div>
+              </div>
+              <div class="item-service">
+                <div class="service-ico">🧪</div>
+                <div>
+                  <h3>Préparation sur mesure</h3>
+                  <p>
+                    Décoctions, infusions et pommades formulées selon votre
+                    pathologie spécifique.
+                  </p>
+                </div>
+              </div>
+              <div class="item-service">
+                <div class="service-ico">📚</div>
+                <div>
+                  <h3>Formation & ateliers</h3>
+                  <p>
+                    Formations en pharmacopée pour particuliers, agents de santé
+                    et organisations.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="bloc-vert">
+              <h3>Médecine traditionnelle africaine reconnue</h3>
+              <p>
+                Nous travaillons avec le Ministère de la Santé du Bénin et des
+                partenaires internationaux pour la validation de nos remèdes.
+              </p>
+              <div class="mini-stats">
+                <div class="mini-stat">
+                  <strong>98%</strong><span>Satisfaction patient</span>
+                </div>
+                <div class="mini-stat">
+                  <strong>40+</strong><span>Praticiens formés</span>
+                </div>
+                <div class="mini-stat">
+                  <strong>12</strong><span>Pathologies traitées</span>
+                </div>
+                <div class="mini-stat">
+                  <strong>100%</strong><span>Plantes locales</span>
+                </div>
+              </div>
+              <a href="#contact" class="btn-rdv">Prendre rendez-vous →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="contenu">
+        <span class="etiquette">Nous joindre</span>
+        <h2 class="titre-section">Contactez-nous</h2>
+        <p class="sous-titre">
+          Pour une consultation, une commande ou toute question sur nos produits
+          et services.
+        </p>
+        <div class="contact-grille">
+          <div class="contact-infos">
+            <div class="contact-item">
+              <div class="contact-ico">📍</div>
+              <div>
+                <strong>Adresse</strong
+                ><span
+                  >Abomey-Calavi, Département de l'Atlantique<br />République du
+                  Bénin</span
+                >
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-ico">📞</div>
+              <div>
+                <strong>Téléphone / WhatsApp</strong
+                ><span>+229 XX XX XX XX<br />Lun–Sam : 7h–18h</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-ico">📧</div>
+              <div>
+                <strong>Email</strong
+                ><span
+                  >contact@asad-benin.org<br />commandes@asad-benin.org</span
+                >
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-ico">🕐</div>
+              <div>
+                <strong>Horaires</strong
+                ><span
+                  >Lundi – Samedi : 7h00 – 18h00<br />Dimanche : Urgences
+                  uniquement</span
+                >
+              </div>
+            </div>
+            <div class="livraison-bloc">
+              <p>🚚 Livraison disponible</p>
+              <p>
+                Livraison à domicile à Cotonou et environs. Expédition nationale
+                et internationale possible.
+              </p>
+            </div>
+          </div>
+          <div class="formulaire">
+            <h3>Envoyer un message</h3>
+            <div class="deux-col">
+              <div class="champ">
+                <label>Prénom</label
+                ><input type="text" placeholder="Votre prénom" />
+              </div>
+              <div class="champ">
+                <label>Nom</label><input type="text" placeholder="Votre nom" />
+              </div>
+            </div>
+            <div class="champ">
+              <label>Email ou WhatsApp</label
+              ><input type="text" placeholder="email@exemple.com ou +229..." />
+            </div>
+            <div class="champ">
+              <label>Objet</label>
+              <select>
+                <option>Consultation médicale</option>
+                <option>Commande de produits</option>
+                <option>Demande de formation</option>
+                <option>Partenariat / Don</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div class="champ">
+              <label>Message</label
+              ><textarea
+                id="msg"
+                placeholder="Décrivez votre besoin ou votre problème de santé..."
+              ></textarea>
+            </div>
+            <button class="btn-envoyer" id="btn-envoi" onclick="envoyer()">
+              Envoyer le message →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-grille">
+        <div class="footer-marque">
+          <div class="fl">
+            <span>🌿</span>
+            <strong>ASAD Bénin</strong>
+          </div>
+          <p>
+            ONG dédiée à la valorisation de la pharmacopée traditionnelle
+            africaine. Soins naturels, produits biologiques, savoir ancestral.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Produits</h4>
+          <ul>
+            <li><a href="#">Tisanes & infusions</a></li>
+            <li><a href="#">Huiles médicinales</a></li>
+            <li><a href="#">Poudres & gélules</a></li>
+            <li><a href="#">Baumes & onguents</a></li>
+            <li><a href="#">Sirops naturels</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Consultations</a></li>
+            <li><a href="#">Soins de vapeur</a></li>
+            <li><a href="#">Préparations sur mesure</a></li>
+            <li><a href="#">Formations</a></li>
+            <li><a href="#">Livraison</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Organisation</h4>
+          <ul>
+            <li><a href="#">Notre mission</a></li>
+            <li><a href="#">Notre équipe</a></li>
+            <li><a href="#">Partenaires</a></li>
+            <li><a href="#">Faire un don</a></li>
+            <li><a href="#">Nous rejoindre</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bas">
+        <p>© 2025 ONG ASAD Bénin — Tous droits réservés</p>
+        <p style="color: rgba(255, 255, 255, 0.35)">
+          Pharmacopée traditionnelle · Abomey-Calavi, Bénin
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      function commander(nom) {
+        document.getElementById("msg").value =
+          "Bonjour, je souhaite commander : " + nom;
+        document.querySelector("#contact select").value =
+          "Commande de produits";
+        document
+          .getElementById("contact")
+          .scrollIntoView({ behavior: "smooth" });
+      }
+
+      function envoyer() {
+        var btn = document.getElementById("btn-envoi");
+        btn.textContent = "✓ Message envoyé !";
+        btn.style.background = "#52B788";
+        setTimeout(function () {
+          btn.textContent = "Envoyer le message →";
+          btn.style.background = "";
+        }, 3000);
+      }
+    </script>
+  </body>
+</html>
